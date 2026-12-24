@@ -3,437 +3,340 @@
 
 <head>
   <script>
-    try {
-      document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
-    } catch (_) {
-      document.documentElement.dataset.theme = 'dark';
-    }
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (_) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Safi Ahmed — smart textiles, wearable sensors and flexible electronics researcher at Kwangwoon University." />
   <title>Safi Ahmed</title>
+  <meta name="description" content="Safi Ahmed is an MS–PhD student in Electronic Engineering at Kwangwoon University, Seoul, working on smart textiles, wearable sensors and flexible electronics." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Safi Ahmed" />
+  <meta property="og:description" content="MS–PhD student in Electronic Engineering at Kwangwoon University. Smart textiles, wearable sensors and flexible electronics." />
+  <meta property="og:image" content="https://safi21.github.io/images/My_image.jpg" />
   <link rel="icon" type="image/png" href="images/title_logo.png" />
   <link rel="apple-touch-icon" href="images/title_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
-  <canvas id="bgWeave" aria-hidden="true"></canvas>
-  <canvas id="bgWeaveGlow" aria-hidden="true"></canvas>
-  <a class="skip-link" href="#home">Skip to content</a>
-  <div id="scrollProgress"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="nav-shell">
-      <a href="#home" class="brand">Safi Ahmed</a>
-      <ul class="nav-links">
-        <li><a href="#home" data-nav>Home</a></li>
-        <li><a href="#research-statement" data-nav>Research</a></li>
-        <li><a href="#education" data-nav>Education</a></li>
-        <li><a href="#experience" data-nav>Experience</a></li>
-        <li><a href="#publications" data-nav>Publications</a></li>
-        <li><a href="#contact" data-nav>Contact</a></li>
-      </ul>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" class="brand">Safi Ahmed</a>
 
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
-        <span class="theme-icon sun-icon" aria-hidden="true">☀</span>
-        <span class="theme-icon moon-icon" aria-hidden="true">☾</span>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
       </button>
 
-      <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
-        ☰
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
       </button>
     </nav>
   </header>
 
-  <main>
-    <section id="home" class="hero section-shell">
-      <div class="hero-grid">
-        <div class="profile-card">
-          <div class="profile-image-wrap">
-            <svg class="thread-ring" viewBox="0 0 188 188" aria-hidden="true">
-              <circle cx="94" cy="94" r="90" fill="none" stroke="var(--copper)" stroke-width="1.4"
-                stroke-dasharray="2 7" stroke-linecap="round" opacity="0.75" />
-            </svg>
-            <img src="images/My_image.jpg" alt="Portrait of Safi Ahmed" class="profile-image" width="168" height="168" fetchpriority="high" />
-          </div>
+  <main id="main" class="container">
 
-          <span class="profile-role">PhD Student · Electronic Engineering</span>
+    <!-- About -->
+    <section id="about" class="intro">
+      <img src="images/My_image.jpg" alt="Portrait of Safi Ahmed" class="intro-photo" width="232" height="287" fetchpriority="high" />
 
-          <div class="profile-links">
-            <div class="email">
-              <a href="mailto:sappiahmed@gmail.com">sappiahmed@gmail.com</a>
-              <a href="mailto:safi@kw.ac.kr">safi@kw.ac.kr</a>
-            </div>
+      <div class="intro-text">
+        <h1>Safi Ahmed</h1>
 
-            <div class="inline-links">
-              <a href="https://scholar.google.com/citations?user=BMn2XRkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-              <a href="https://www.linkedin.com/in/safiahmed21/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-content">
-          <span class="eyebrow"><span class="dot"></span>Kwangwoon University · Seoul, Korea</span>
-          <h1>Safi Ahmed</h1>
-
-          <div class="text-block">
-            <p>
-              I am an MS integrated PhD student in Electronic Engineering at
-              Kwangwoon University, Seoul, Korea, with a strong background in
-              Textile Engineering. I earned my Bachelor of Science in Fabric
-              Engineering from Bangladesh University of Textiles (BUTEX) in
-              November 2024. My research interests focus on smart textiles,
-              wearable sensors, and flexible electronics, with particular
-              expertise in the development of textile-based resistive and
-              capacitive pressure, touch, and strain sensors for human–machine
-              interaction and healthcare applications. I bring experience in
-              interdisciplinary collaboration and a dedication to translating
-              research concepts into practical, impactful innovations.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="research-statement" class="section-shell content-section reveal">
-      <div class="section-heading">
-        <span class="section-kicker">Where yarn meets circuit</span>
-        <span class="section-rule"></span>
-        <h2>Research Focus</h2>
-      </div>
-      <div class="text-block">
         <p>
-          My research interests include Smart Textiles, Flexible Electronics,
-          development of Wearable Sensors, and Bioelectronics. I am also
-          interested in Internet of Things and Machine Learning. My goal is to
-          develop smart flexible sensors that can monitor human motion and
-          vital body signals by leveraging Machine Learning.
+          I am an MS-integrated PhD student in Electronic Engineering at Kwangwoon University, advised by
+          <a href="http://aser.kw.ac.kr/members/director" target="_blank" rel="noopener noreferrer">Prof. Jae Yeong Park</a>.
+          Previously, I earned my B.S. in Fabric Engineering from Bangladesh University of Textiles (BUTEX) in November 2024.
         </p>
+
+        <p>
+          My research lies at the intersection of <strong>smart textiles</strong>, <strong>wearable sensors</strong>, <strong>flexible electronics</strong>, and <strong>bioelectronics</strong>. I develop conformable, skin-integrated sensing systems that capture human motion and vital physiological signals, translating soft materials and device physics into practical healthcare and interactive systems through machine learning and IoT.
+        </p>
+
+
+        <ul class="intro-links" aria-label="Profiles">
+          <li><a href="mailto:safi@kw.ac.kr">Email</a></li>
+          <li><a href="https://scholar.google.com/citations?user=BMn2XRkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.linkedin.com/in/safiahmed21/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
       </div>
     </section>
 
-    <section id="education" class="section-shell content-section reveal">
-      <div class="section-heading">
-        <span class="section-kicker">How I got here</span>
-        <span class="section-rule"></span>
-        <h2>Education</h2>
-      </div>
-
-      <div class="timeline-list">
-        <article class="timeline-item">
-          <div>
-            <h3>Kwangwoon University</h3>
-            <p>MS integrated PhD in Electronic Engineering</p>
-          </div>
-          <div class="meta">
-            <span>Seoul, South Korea</span>
-            <span>September 2025 – Present</span>
-          </div>
-        </article>
-
-        <article class="timeline-item">
-          <div>
-            <h3>Bangladesh University of Textiles</h3>
-            <p>Bachelor of Science in Fabric Engineering</p>
-          </div>
-          <div class="meta">
-            <span>Dhaka, Bangladesh</span>
-            <span>March 2019 – November 2024</span>
-          </div>
-        </article>
-      </div>
+    <!-- News -->
+    <section id="news" aria-labelledby="news-h">
+      <h2 id="news-h">News</h2>
+      <ul class="news">
+        <li><time datetime="2026-10">Oct 2026</time><span>Presented a poster at the KMEMS Fall Conference, Gyeongju.</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span>Co-authored paper on strain-adaptive nanocomposite for epidermal bioelectronics published in <em>Composites Part B: Engineering</em>.</span></li>
+        <li><time datetime="2026-07">Jul 2026</time><span>Two co-authored papers published, in <em>Advanced Functional Materials</em> and <em>Nano Energy</em>.</span></li>
+        <li><time datetime="2026-03">Mar 2026</time><span>Received the <strong>Excellent Poster Presentation Award</strong> at the KMEMS Conference, Jeju.</span></li>
+        <li><time datetime="2025-12">Dec 2025</time><span>First-author paper on a digitally knitted strain sensor published in <em>Advanced Engineering Materials</em>.</span></li>
+        <li><time datetime="2025-09">Sep 2025</time><span>Started the MS–PhD program at Kwangwoon University and joined the ASER Lab.</span></li>
+      </ul>
     </section>
 
-    <section id="experience" class="section-shell content-section reveal">
-      <div class="section-heading">
-        <span class="section-kicker">Labs, mentors, and roles</span>
-        <span class="section-rule"></span>
-        <h2>Experience</h2>
-      </div>
-
-      <div class="timeline-list">
-        <article class="timeline-item">
-          <div>
-            <h3>Graduate Research Assistant</h3>
-            <p>
-              Advanced Sensor and Energy Research (<a href="http://aser.kw.ac.kr/" target="_blank"
-                rel="noopener noreferrer">ASER</a>) Lab
-            </p>
-            <p>
-              PI:
-              <a href="http://aser.kw.ac.kr/members/director" target="_blank" rel="noopener noreferrer">Prof.
-                Jae Yeong Park</a>
-            </p>
-          </div>
-          <div class="meta">
-            <span>Seoul, South Korea</span>
-            <span>September 2025 – Present</span>
-          </div>
-        </article>
-
-        <article class="timeline-item">
-          <div>
-            <h3>Research Assistant</h3>
-            <p>Smart &amp; Functional Textile Lab</p>
-            <p>Department of Fabric Engineering, BUTEX</p>
-            <p>
-              Worked on the development of textile-based wearable sensors for
-              healthcare and robotics applications.
-            </p>
-          </div>
-          <div class="meta">
-            <span>Dhaka, Bangladesh</span>
-            <span>July 2022 – November 2024</span>
-          </div>
-        </article>
-
-        <article class="timeline-item">
-          <div>
-            <h3>Research Intern</h3>
-            <p>
-              Access Computing Summer Program (<a href="https://mp.weixin.qq.com/s/AVSiif6D_Yl8z-a9xDghQg"
-                target="_blank" rel="noopener noreferrer">ACSP</a>) 2024
-            </p>
-            <p>
-              Mentor:
-              <a href="https://yyueluo.com/" target="_blank" rel="noopener noreferrer">Prof. Yiyue Luo</a>
-              (University of Washington)
-            </p>
-            <p>
-              Project: Design and Fabrication Toolkit for Ubiquitous Tactile
-              Interface
-            </p>
-          </div>
-          <div class="meta">
-            <span>Remote</span>
-            <span>June 2024 – August 2024</span>
-          </div>
-        </article>
-
-        <article class="timeline-item">
-          <div>
-            <h3>Junior Executive</h3>
-            <p>Central R&amp;D, Masco Group</p>
-          </div>
-          <div class="meta">
-            <span>Tongi, Gazipur</span>
-            <span>November 2024 – July 2025</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="publications" class="section-shell content-section reveal">
-      <div class="section-heading">
-        <span class="section-kicker">Papers, chapters &amp; posters</span>
-        <span class="section-rule"></span>
-        <h2>Publications</h2>
+    <!-- Publications -->
+    <section id="publications" aria-labelledby="pubs-h">
+      <div class="section-head">
+        <h2 id="pubs-h">Publications</h2>
+        <a class="section-aside" href="https://scholar.google.com/citations?user=BMn2XRkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Full list on Google Scholar</a>
       </div>
 
       <div class="pub-filters" role="group" aria-label="Filter publications by topic">
-        <button class="pub-filter active" data-filter="all">All</button>
-        <button class="pub-filter" data-filter="textiles">Textiles</button>
-        <button class="pub-filter" data-filter="sensors">Sensors</button>
-        <button class="pub-filter" data-filter="bioelectronics">Bioelectronics</button>
-        <button class="pub-filter" data-filter="hci">HCI</button>
-        <button class="pub-filter" data-filter="wearables">Wearables</button>
+        <button class="pub-filter" data-filter="all" aria-pressed="true">All</button>
+        <button class="pub-filter" data-filter="textiles" aria-pressed="false">Textiles</button>
+        <button class="pub-filter" data-filter="sensors" aria-pressed="false">Sensors</button>
+        <button class="pub-filter" data-filter="bioelectronics" aria-pressed="false">Bioelectronics</button>
+        <button class="pub-filter" data-filter="hci" aria-pressed="false">HCI</button>
+        <button class="pub-filter" data-filter="wearables" aria-pressed="false">Wearables</button>
+      </div>
+      <p class="pub-status" id="pubStatus" aria-live="polite"></p>
+
+      <div class="pub-group">
+        <h3>Journal articles</h3>
+        <ol class="pubs">
+          <li class="pub" data-tags="bioelectronics sensors">
+            <img src="images/thumbs/Selim_et_al.webp" alt="Figure from the strain-adaptive nanocomposite paper" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Polyethylene Glycol-functionalized and Conductive Polymer-Carbon Nanotube, Strain-adaptive Nanocomposite for Epidermal Bioelectronics</p>
+              <p class="pub-authors">Md Selim Reza, Zahidul Islam, Ahmad Abdus Samad, <b>Safi Ahmed</b>, Gagan Bahadur Pradhan, Dongyun Kim, Jiwon Go, Md Johurul Islam, and Jae Yeong Park*</p>
+              <p class="pub-venue"><em>Composites Part B: Engineering</em>, Aug. 2026</p>
+              <p class="pub-links"><a href="https://doi.org/10.1016/j.compositesb.2026.114089" target="_blank" rel="noopener noreferrer">Paper</a></p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="bioelectronics sensors wearables">
+            <img src="images/Zahid_et_al.png" alt="Figure from the MOF-derived nanohybrid patch paper" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">MOF-Derived Transition Metal Carbide@Electroactive Polypyrrole Nanohybrid-Based High-Performance and Stretchable Multimodal Patch for Perspiration Analysis</p>
+              <p class="pub-authors">Zahidul Islam, Md Selim Reza, M. Robiul Islam, Ahmad Abdus Samad, Md Johurul Islam, Jiwon Go, Md Shofiul Alam, <b>Safi Ahmed</b>, and Jae Yeong Park*</p>
+              <p class="pub-venue"><em>Advanced Functional Materials</em>, Jul. 2026</p>
+              <p class="pub-links"><a href="https://doi.org/10.1002/adfm.77409" target="_blank" rel="noopener noreferrer">Paper</a></p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="hci wearables sensors">
+            <img src="images/HCI_TENG.png" alt="Figure from the triboelectric human-computer interaction sensor paper" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Bifunctional Silicone@NENU-5 Nanocomposite-based Wearable Serpi-gami Triboelectric Sensor for Human-Computer Interaction</p>
+              <p class="pub-authors">M. Robiul Islam, Md Shofiul Alam, <b>Safi Ahmed</b>, Zahidul Islam, Md Selim Reza, Moon Seong Jo, and Jae Yeong Park*</p>
+              <p class="pub-venue"><em>Nano Energy</em>, Jul. 2026</p>
+              <p class="pub-links"><a href="https://doi.org/10.1016/j.nanoen.2026.112213" target="_blank" rel="noopener noreferrer">Paper</a></p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="textiles sensors">
+            <img src="images/Paper_1.png" alt="Figure from the knitted resistive strain sensor paper" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Digital Machine Knitted Resistive Strain Sensor for Wireless Human Motion Monitoring</p>
+              <p class="pub-authors"><b>Safi Ahmed</b>, Md. Mohaddesh Hosen*, Abdullah Al Saif, Md. Tanvir Ahmed Khandaker</p>
+              <p class="pub-venue"><em>Advanced Engineering Materials</em>, Dec. 2025</p>
+              <p class="pub-links"><a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adem.202502090" target="_blank" rel="noopener noreferrer">Paper</a></p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="textiles sensors hci">
+            <img src="images/thumbs/Paper_3.webp" alt="Figure from the knitted touch sensing textiles paper" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Seamless Integration of Touch Sensing Smart Textiles through Computerized Machine Knitting</p>
+              <p class="pub-authors">Md. Mohaddesh Hosen*, <b>Safi Ahmed</b></p>
+              <p class="pub-venue"><em>Journal of Engineered Fibers and Fabrics</em>, Mar. 2025</p>
+              <p class="pub-links"><a href="https://journals.sagepub.com/doi/10.1177/15589250251331051" target="_blank" rel="noopener noreferrer">Paper</a></p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="textiles sensors">
+            <img src="images/Paper_4.png" alt="Figure from the knitted resistive pressure sensor paper" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Easily scalable and highly flexible machine knitted resistive pressure sensor for smart textile applications</p>
+              <p class="pub-authors">Md. Mohaddesh Hosen*, Ahmadul Ferdous, and <b>Safi Ahmed</b></p>
+              <p class="pub-venue"><em>Journal of Industrial Textiles</em>, vol. 54, Aug. 2024</p>
+              <p class="pub-links"><a href="https://journals.sagepub.com/doi/10.1177/15280837241279454" target="_blank" rel="noopener noreferrer">Paper</a></p>
+            </div>
+          </li>
+        </ol>
       </div>
 
-      <div class="publications-grid">
+      <div class="pub-group">
+        <h3>Conference presentations</h3>
+        <ol class="pubs">
+          <li class="pub" data-tags="bioelectronics sensors">
+            <img src="images/MNS_Fall_2026.png" alt="Figure from the multimodal epidermal patch poster" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">A Multimodal Epidermal Patch for Physiological Heat Stress Assessment</p>
+              <p class="pub-authors"><b>Safi Ahmed</b>, Gagan Bahadur Pradhan, Taegwan Lee, Heesoo Choi, Jae Yeong Park*</p>
+              <p class="pub-venue"><em>Micro and Nano-Systems (KMEMS) Fall Conference</em>, Gyeongju, Oct. 2026. Poster.</p>
+            </div>
+          </li>
 
-        <article class="publication-card" data-tags="sensors bioelectronics wearables">
-          <div class="pub-media"><img src="images/Samad_et al.png" alt="Figure from the triboelectric tactile sensor manuscript" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Sensors</span><span class="pub-tag">Bioelectronics</span><span class="pub-tag">Sweat Sensing</span></div>
-            <h3>MOF-Derived Nanocomposite Transducer for Multimodal Sweat Sensing</h3>
-            <p class="pub-authors">
-              Ahmad Abdus Samad, Dongyun Kim, Md Selim Reza, Md Shofiul Alam, Zahidul Islam, Jiwon Go, <span class="author-me">Safi Ahmed</span>, Minha Park, Jae Yeong Park*.
-            </p>
-            <a class="pub-link is-disabled" href="#" onclick="return false;" aria-disabled="true">Under Review</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="sensors hci wearables">
-          <div class="pub-media"><img src="images/Shofiul_2.png" alt="Figure from the triboelectric tactile sensor manuscript" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Sensors</span><span class="pub-tag">TENG</span><span class="pub-tag">HCI</span></div>
-            <h3>Nanofibrous Heterostructured Triboelectric Nanogenerators for Self-Powered Sensing</h3>
-            <p class="pub-authors">
-              Md Shofiul Alam, Omar Faruk, M. Robiul Islam, <span class="author-me">Safi Ahmed</span>, Ahmad Abdus Samad, Trilochan Bhatta, Zahidul Islam, Mehedi Hasan Chaion, Jae Yeong Park*.
-            </p>
-            <a class="pub-link is-disabled" href="#" onclick="return false;" aria-disabled="true">Under Review</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="sensors wearables">
-          <div class="pub-media"><img src="images/Robiul_2_et_al.png" alt="Figure from the triboelectric tactile sensor manuscript" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Sensors</span><span class="pub-tag">TENG</span></div>
-            <h3>Superhydrophobic Triboelectric Tactile Sensor for Human-Machine Interaction</h3>
-            <p class="pub-authors">
-              M. Robiul Islam, Ankitendran Mishra, Seong Min Kim, Md Shofiul Alam, <span class="author-me">Safi Ahmed</span> <i>et al</i>.
-            </p>
-            <a class="pub-link is-disabled" href="#" onclick="return false;" aria-disabled="true">Under Review</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="sensors wearables bioelectronics">
-          <div class="pub-media"><img src="images/SeungJae_et_al.png" alt="Figure from the MXene breathable patch manuscript" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Sensors</span><span class="pub-tag">Wearables</span></div>
-            <h3>MXene-composite-based Multifunctional Breathable Patch for Activity Monitoring</h3>
-            <p class="pub-authors">
-              Seung Jae Lim, Gagan Bahadur Pradhan, <span class="author-me">Safi Ahmed</span>, He Soo Choi, Tae Gwan Lee, Shital Sharma, Moon Seong Jo, and Jae Yeong Park*.
-            </p>
-            <a class="pub-link is-disabled" href="#" onclick="return false;" aria-disabled="true">Under Review</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="bioelectronics sensors">
-          <div class="pub-media"><img src="images/MNS_Fall_2026.png" alt="Figure from poster" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Bioelectronics</span><span class="pub-tag">Sensors</span><span class="pub-tag">Multimodal Sensing</span></div>
-            <h3>A Multimodal Epidermal Patch for Physiological Heat Stress Assessment</h3>
-            <p class="pub-authors">
-              <span class="author-me">Safi Ahmed</span>, Gagan Bahadur Pradhan, Taegwan Lee, Heesoo Choi, Jae Yeong Park*
-            </p>
-            <p><em>Micro and Nano-Systems (KMEMS) Fall Conference</em>, Gyeongju, Oct. 2026.</p>
-            <a class="pub-link is-disabled" href="#" onclick="return false;" aria-disabled="true">Poster</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="bioelectronics sensors">
-          <div class="pub-media"><img src="images/Selim_et_al.png" alt="Figure from the strain-adaptive nanocomposite manuscript" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Bioelectronics</span><span class="pub-tag">Sweat Sensing</span></div>
-            <h3>Polyethylene Glycol-functionalized and Conductive Polymer-Carbon Nanotube, Strain-adaptive Nanocomposite for Epidermal Bioelectronics</h3>
-            <p class="pub-authors">
-              Md Selim Reza, Zahidul Islam, Ahmad Abdus Samad, <span class="author-me">Safi Ahmed</span>, Gagan Bahadur Pradhan, Dongyun Kim, Jiwon Go, Md Johurul Islam, and Jae Yeong Park*.
-            </p>
-            <p><em>Composites Part B: Engineering</em>, Aug. 2026.</p>
-            <a class="pub-link" href="https://doi.org/10.1016/j.compositesb.2026.114089" target="_blank" rel="noopener noreferrer">Read paper →</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="bioelectronics sensors wearables">
-          <div class="pub-media"><img src="images/Zahid_et_al.png" alt="Figure from the MOF-derived nanohybrid patch paper" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Bioelectronics</span><span class="pub-tag">Sweat Sensing</span></div>
-            <h3>MOF-Derived Transition Metal Carbide@Electroactive Polypyrrole Nanohybrid-Based High-Performance and Stretchable Multimodal Patch for Perspiration Analysis</h3>
-            <p class="pub-authors">
-              Zahidul Islam, Md Selim Reza, M. Robiul Islam, Ahmad Abdus Samad, Md Johurul Islam, Jiwon Go, Md Shofiul Alam, <span class="author-me">Safi Ahmed</span>, and Jae Yeong Park*.
-            </p>
-            <p><em>Advanced Functional Materials</em>, Jul. 2026.</p>
-            <a class="pub-link" href="https://doi.org/10.1002/adfm.77409" target="_blank" rel="noopener noreferrer">Read paper →</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="hci wearables sensors">
-          <div class="pub-media"><img src="images/HCI_TENG.png" alt="Figure from the triboelectric HCI sensor paper" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">HCI</span><span class="pub-tag">Wearables</span><span class="pub-tag">TENG</span></div>
-            <h3>Bifunctional Silicone@NENU-5 Nanocomposite-based Wearable Serpi-gami Triboelectric Sensor for Human-Computer Interaction</h3>
-            <p class="pub-authors">
-              M. Robiul Islam, Md Shofiul Alam, <span class="author-me">Safi Ahmed</span>, Zahidul Islam, Md Selim Reza, Moon Seong Jo, and Jae Yeong Park*.
-            </p>
-            <p><em>Nano Energy</em>, Jul. 2026.</p>
-            <a class="pub-link" href="https://doi.org/10.1016/j.nanoen.2026.112213" target="_blank" rel="noopener noreferrer">Read paper →</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="hci sensors">
-          <div class="pub-media"><img src="images/Paper_5.png" alt="Figure from the hydrogel hand-gesture poster" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">HCI</span><span class="pub-tag">Hydrogel</span></div>
-            <h3>Highly Stretchable Conductive Hydrogel for Hand Gesture Recognition and Human-Computer Interaction</h3>
-            <p class="pub-authors">
-              <span class="author-me">Safi Ahmed</span>, Gagan Bahadur Pradhan, Jae Yeong Park*
-            </p>
-            <p><em>Micro and Nano-Systems (KMEMS) Conference</em>, Jeju, Mar. 2026.</p>
-            <p class="pub-award">★ Excellent Poster Presentation Award</p>
-            <a class="pub-link is-disabled" href="#" onclick="return false;" aria-disabled="true">Poster</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="textiles sensors">
-          <div class="pub-media"><img src="images/Paper_1.png" alt="Figure from the knitted resistive strain sensor paper" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Textiles</span><span class="pub-tag">Sensors</span></div>
-            <h3>Digital Machine Knitted Resistive Strain Sensor for Wireless Human Motion Monitoring</h3>
-            <p class="pub-authors">
-              <span class="author-me">Safi Ahmed</span>, Md. Mohaddesh Hosen*, Abdullah Al Saif, Md. Tanvir Ahmed Khandaker.
-            </p>
-            <p><em>Advanced Engineering Materials</em>, Dec. 2025.</p>
-            <a class="pub-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/adem.202502090" target="_blank" rel="noopener noreferrer">Read paper →</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="textiles">
-          <div class="pub-media"><img src="images/Paper_2.png" alt="Figure from the sustainable knitting book chapter" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Textiles</span><span class="pub-tag">Sustainability</span></div>
-            <h3>Advanced Knitting Technology for Sustainable Fashion</h3>
-            <p class="pub-authors">
-              Dewan Murshed Ahmed*, Afsana Mobin, Nadvi Mamun Pritha, Arif Istiak Ador, <span class="author-me">Safi Ahmed</span>, and Md. Raju Ahmed
-            </p>
-            <p><em>SDG 12 and Global Fashion Textiles Production.</em> Springer, Singapore.</p>
-            <a class="pub-link" href="https://link.springer.com/chapter/10.1007/978-981-96-9051-0_6" target="_blank" rel="noopener noreferrer">Read chapter →</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="textiles sensors hci">
-          <div class="pub-media"><img src="images/Paper_3.png" alt="Figure from the knitted touch sensing textiles paper" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Textiles</span><span class="pub-tag">HCI</span></div>
-            <h3>Seamless Integration of Touch Sensing Smart Textiles through Computerized Machine Knitting</h3>
-            <p class="pub-authors">
-              Md. Mohaddesh Hosen*, <span class="author-me">Safi Ahmed</span>.
-            </p>
-            <p><em>Journal of Engineered Fibers and Fabrics</em>, Mar. 2025.</p>
-            <a class="pub-link" href="https://journals.sagepub.com/doi/10.1177/15589250251331051" target="_blank" rel="noopener noreferrer">Read paper →</a>
-          </div>
-        </article>
-
-        <article class="publication-card" data-tags="textiles sensors">
-          <div class="pub-media"><img src="images/Paper_4.png" alt="Figure from the knitted resistive pressure sensor paper" loading="lazy" decoding="async" width="220" height="140" /></div>
-          <div>
-            <div class="pub-tags"><span class="pub-tag">Textiles</span><span class="pub-tag">Sensors</span></div>
-            <h3>Easily scalable and highly flexible machine knitted resistive pressure sensor for smart textile applications</h3>
-            <p class="pub-authors">
-              Md. Mohaddesh Hosen*, Ahmadul Ferdous, and <span class="author-me">Safi Ahmed</span>
-            </p>
-            <p><em>Journal of Industrial Textiles</em>, vol. 54, Aug. 2024.</p>
-            <a class="pub-link" href="https://journals.sagepub.com/doi/10.1177/15280837241279454" target="_blank" rel="noopener noreferrer">Read paper →</a>
-          </div>
-        </article>
+          <li class="pub" data-tags="hci sensors">
+            <img src="images/thumbs/Paper_5.webp" alt="Figure from the hydrogel hand-gesture poster" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Highly Stretchable Conductive Hydrogel for Hand Gesture Recognition and Human-Computer Interaction</p>
+              <p class="pub-authors"><b>Safi Ahmed</b>, Gagan Bahadur Pradhan, Jae Yeong Park*</p>
+              <p class="pub-venue"><em>Micro and Nano-Systems (KMEMS) Conference</em>, Jeju, Mar. 2026. Poster.</p>
+              <p class="pub-award">Excellent Poster Presentation Award</p>
+            </div>
+          </li>
+        </ol>
       </div>
+
+      <div class="pub-group">
+        <h3>Book chapters</h3>
+        <ol class="pubs">
+          <li class="pub" data-tags="textiles">
+            <img src="images/Paper_2.png" alt="Figure from the sustainable knitting book chapter" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Advanced Knitting Technology for Sustainable Fashion</p>
+              <p class="pub-authors">Dewan Murshed Ahmed*, Afsana Mobin, Nadvi Mamun Pritha, Arif Istiak Ador, <b>Safi Ahmed</b>, and Md. Raju Ahmed</p>
+              <p class="pub-venue">In <em>SDG 12 and Global Fashion Textiles Production</em>, Springer, Singapore</p>
+              <p class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-981-96-9051-0_6" target="_blank" rel="noopener noreferrer">Chapter</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pub-group">
+        <h3>Under review</h3>
+        <ol class="pubs">
+          <li class="pub" data-tags="sensors bioelectronics wearables">
+            <img src="images/Samad_et al.png" alt="Figure from the multimodal sweat sensing manuscript" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">MOF-Derived Nanocomposite Transducer for Multimodal Sweat Sensing</p>
+              <p class="pub-authors">Ahmad Abdus Samad, Dongyun Kim, Md Selim Reza, Md Shofiul Alam, Zahidul Islam, Jiwon Go, <b>Safi Ahmed</b>, Minha Park, Jae Yeong Park*</p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="sensors hci wearables">
+            <img src="images/Shofiul_2.png" alt="Figure from the nanofibrous triboelectric nanogenerator manuscript" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Nanofibrous Heterostructured Triboelectric Nanogenerators for Self-Powered Sensing</p>
+              <p class="pub-authors">Md Shofiul Alam, Omar Faruk, M. Robiul Islam, <b>Safi Ahmed</b>, Ahmad Abdus Samad, Trilochan Bhatta, Zahidul Islam, Mehedi Hasan Chaion, Jae Yeong Park*</p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="sensors wearables">
+            <img src="images/Robiul_2_et_al.png" alt="Figure from the superhydrophobic triboelectric tactile sensor manuscript" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">Superhydrophobic Triboelectric Tactile Sensor for Human-Machine Interaction</p>
+              <p class="pub-authors">M. Robiul Islam, Ankitendran Mishra, Seong Min Kim, Md Shofiul Alam, <b>Safi Ahmed</b> <i>et al.</i></p>
+            </div>
+          </li>
+
+          <li class="pub" data-tags="sensors wearables bioelectronics">
+            <img src="images/SeungJae_et_al.png" alt="Figure from the MXene breathable patch manuscript" loading="lazy" decoding="async" width="200" height="125" />
+            <div class="pub-body">
+              <p class="pub-title">MXene-composite-based Multifunctional Breathable Patch for Activity Monitoring</p>
+              <p class="pub-authors">Seung Jae Lim, Gagan Bahadur Pradhan, <b>Safi Ahmed</b>, He Soo Choi, Tae Gwan Lee, Shital Sharma, Moon Seong Jo, and Jae Yeong Park*</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <p class="pub-note">* Corresponding author</p>
     </section>
 
-    <section id="contact" class="section-shell content-section contact-section reveal">
-      <div class="section-heading">
-        <span class="section-kicker">Let's talk</span>
-        <span class="section-rule"></span>
-        <h2>Contact</h2>
-      </div>
-      <div class="contact-card">
-        <div class="contact-links">
-          <a href="mailto:sappiahmed@gmail.com"><svg class="contact-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v10H3z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 5.5l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Email</a>
-          <a href="https://www.linkedin.com/in/safiahmed21/" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="7.3" r="1" fill="currentColor"/><path d="M7 9.5v5.5M10.3 15V11c0-1.2 3-1.4 3 0v4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>LinkedIn</a>
-          <a href="https://scholar.google.com/citations?user=BMn2XRkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 1.5 8 10 13l8.5-5z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 10v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Google Scholar</a>
-        </div>
-        <span class="contact-loc">Seoul, South Korea</span>
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div>
+            <p class="entry-title">Graduate Research Assistant</p>
+            <p>Advanced Sensor and Energy Research (<a href="http://aser.kw.ac.kr/" target="_blank" rel="noopener noreferrer">ASER</a>) Lab, Kwangwoon University</p>
+            <p class="entry-note">PI: <a href="http://aser.kw.ac.kr/members/director" target="_blank" rel="noopener noreferrer">Prof. Jae Yeong Park</a></p>
+          </div>
+          <p class="entry-meta"><span>Sep 2025 – present</span><span>Seoul, South Korea</span></p>
+        </li>
+
+        <li class="entry">
+          <div>
+            <p class="entry-title">Junior Executive</p>
+            <p>Central R&amp;D, Masco Group</p>
+          </div>
+          <p class="entry-meta"><span>Nov 2024 – Jul 2025</span><span>Tongi, Gazipur</span></p>
+        </li>
+
+        <li class="entry">
+          <div>
+            <p class="entry-title">Research Intern</p>
+            <p>Access Computing Summer Program (<a href="https://mp.weixin.qq.com/s/AVSiif6D_Yl8z-a9xDghQg" target="_blank" rel="noopener noreferrer">ACSP</a>) 2024</p>
+            <p class="entry-note">Mentor: <a href="https://yyueluo.com/" target="_blank" rel="noopener noreferrer">Prof. Yiyue Luo</a> (University of Washington)</p>
+            <p class="entry-note">Project: Design and Fabrication Toolkit for Ubiquitous Tactile Interface</p>
+          </div>
+          <p class="entry-meta"><span>Jun 2024 – Aug 2024</span><span>Remote</span></p>
+        </li>
+
+        <li class="entry">
+          <div>
+            <p class="entry-title">Research Assistant</p>
+            <p>Smart &amp; Functional Textile Lab, Department of Fabric Engineering, BUTEX</p>
+            <p class="entry-note">Worked on the development of textile-based wearable sensors for healthcare and robotics applications.</p>
+          </div>
+          <p class="entry-meta"><span>Jul 2022 – Nov 2024</span><span>Dhaka, Bangladesh</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education" aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div>
+            <p class="entry-title">Kwangwoon University</p>
+            <p>MS integrated PhD in Electronic Engineering</p>
+          </div>
+          <p class="entry-meta"><span>Sep 2025 – present</span><span>Seoul, South Korea</span></p>
+        </li>
+        <li class="entry">
+          <div>
+            <p class="entry-title">Bangladesh University of Textiles</p>
+            <p>Bachelor of Science in Fabric Engineering</p>
+          </div>
+          <p class="entry-meta"><span>Mar 2019 – Nov 2024</span><span>Dhaka, Bangladesh</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div class="contact">
+        <dl>
+          <div><dt>University email</dt><dd><a href="mailto:safi@kw.ac.kr">safi@kw.ac.kr</a></dd></div>
+          <div><dt>Personal email</dt><dd><a href="mailto:sappiahmed@gmail.com">sappiahmed@gmail.com</a></dd></div>
+          <div><dt>Lab</dt><dd><a href="http://aser.kw.ac.kr/" target="_blank" rel="noopener noreferrer">ASER Lab</a>, Kwangwoon University, Seoul, South Korea</dd></div>
+        </dl>
       </div>
     </section>
   </main>
 
-  <button id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
-    ↑
-  </button>
+  <footer class="site-footer container">
+    <p>© 2026 Safi Ahmed. Last updated December 2026.</p>
+  </footer>
+
   <script src="js/script.js" defer></script>
 </body>
 
