@@ -417,10 +417,17 @@ main > .intro { padding-top: 56px; }
     gap: 20px;
   }
   main > .intro { padding-top: 32px; }
-  .intro-photo { width: 120px; margin-top: 0; }
+  .intro-photo { width: 120px; margin-top: 0; justify-self: center; }
 
   .pub { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .pub img { max-width: 220px; }
+  .pub img {
+    max-width: 220px;
+    justify-self: center;
+    aspect-ratio: auto;
+    border: 0;
+    padding: 0;
+    border-radius: 4px;
+  }
 
   .entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .entry-meta { text-align: left; white-space: normal; }
