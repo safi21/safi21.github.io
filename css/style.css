@@ -309,12 +309,9 @@ main > .intro { padding-top: 56px; }
 
 .pub img {
   width: 100%;
-  aspect-ratio: 8 / 5;
-  object-fit: contain;
-  background: var(--figure-bg);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 4px;
+  height: auto;
+  align-self: start;
+  border-radius: 4px;
 }
 
 .pub-title {
@@ -339,7 +336,29 @@ main > .intro { padding-top: 56px; }
   font-weight: 600;
   font-size: 0.9375rem;
 }
-.pub-links { margin-top: 6px; font-size: 0.9375rem; font-weight: 600; }
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pub-links a,
+.pub-links span {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.pub-links a:hover,
+.pub-links span:hover {
+  text-decoration: none;
+  border-color: var(--muted);
+  background: var(--surface);
+}
 
 .pub-note {
   margin-top: 16px;
@@ -442,6 +461,7 @@ main > .intro { padding-top: 56px; }
 @media (pointer: coarse) {
   .theme-toggle, .nav-toggle { width: 44px; height: 44px; }
   .pub-filter { min-height: 44px; padding-inline: 14px; }
+  .pub-links a, .pub-links span { padding-block: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
